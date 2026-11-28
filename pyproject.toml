@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlscratch"
+version = "1.0.0"
+description = "Classic machine learning algorithms implemented from scratch with NumPy, with notebooks that put them to work."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "jupyterlab>=4",
+    "nbconvert>=7",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.5",
+    "scikit-learn>=1.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebook cells favour short plotting loops over strict zips and line limits.
+"notebooks/*" = ["B905", "E501", "B007"]
